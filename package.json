@@ -1,0 +1,16 @@
+{
+  "name": "gaotou-personal-site",
+  "private": true,
+  "license": "MIT",
+  "description": "糕头 (Gaotou) — AI 独立作品集、实战专栏与业务主站",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4420",
+    "build": "astro build",
+    "preview": "astro preview --port 4420",
+    "release": "npm run build && npx wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

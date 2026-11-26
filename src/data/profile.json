@@ -1,0 +1,92 @@
+{
+  "site": {
+    "domain": "https://gaotou.cc.cd",
+    "mirrorUrl": "https://adrianzeng.github.io",
+    "nameZh": "糕头 Gaotou",
+    "nameEn": "Gaotou",
+    "taglineZh": "AI 独立开发者 · 专注多 Agent 协作工具与海外 AI 基建实战",
+    "taglineEn": "Indie AI Builder · Multi-Agent Tooling, Local-First Workflows & Clean AI Infrastructure",
+    "bioZh": "我是糕头（Adrian），持续构建开箱即用的 AI 生产力工具与自动化基础设施，分享 CC (Claude Code)、AGY (Antigravity)、Codex、OpenCode 的一线实战经验。",
+    "bioEn": "Hi, I'm Gaotou (Adrian). I build practical multi-agent developer tools, local-first creator apps, and zero-friction infrastructure for CC, AGY, Codex, and OpenCode."
+  },
+  "social": {
+    "xHandle": "@gaotoubit",
+    "xUrl": "https://x.com/gaotoubit",
+    "tgHandle": "@gaotou_ai",
+    "tgUrl": "https://t.me/gaotou_ai",
+    "githubHandle": "adrianzeng",
+    "githubUrl": "https://github.com/adrianzeng"
+  },
+  "privateCommunity": {
+    "enabled": false,
+    "titleZh": "加入糕头 AI 实战私域 / 1v1 交流",
+    "titleEn": "Join Gaotou's AI Community",
+    "descZh": "扫码添加或进入交流群（启用方式：将二维码图片放入 public/qr.png 并将本项 enabled 改为 true）",
+    "descEn": "Scan QR code to connect directly.",
+    "qrImagePath": "/qr.png"
+  },
+  "projects": [
+    {
+      "slug": "gaotou-ai-vps",
+      "badgeZh": "热门开源 · AI 基建",
+      "badgeEn": "Featured · AI Infra",
+      "nameZh": "糕头 AI VPS (gaotou-ai-vps)",
+      "nameEn": "Gaotou AI VPS",
+      "descZh": "专为 CC (Claude Code)、AGY (Antigravity)、Codex、OpenCode 打造的纯净海外节点方案：把仓库丢给本地 AI，10 分钟全自动配好正规 IP 证书、双节点与防 DNS/WebRTC 泄露规则。",
+      "descEn": "Agent-automated overseas VPS provisioning for CC, AGY, Codex & OpenCode — trusted Let's Encrypt IP certs, Dual-ISP residential IP support, and zero DNS/WebRTC leaks.",
+      "repoUrl": "https://github.com/adrianzeng/gaotou-ai-vps",
+      "liveUrl": "https://adrianzeng.github.io/gaotou-ai-vps/",
+      "ctaZh": "打开图文指南 →",
+      "ctaEn": "Open Setup Guide →"
+    },
+    {
+      "slug": "cyber-foreman",
+      "badgeZh": "多 Agent 调度中枢",
+      "badgeEn": "Multi-Agent Hub",
+      "nameZh": "CyberForeman（赛博包工头）",
+      "nameEn": "CyberForeman",
+      "descZh": "独立本地多 Agent 调度中枢：跨桌面端 MCP 枢纽 + 独立网页看板 + 手机四通道遥控 + 多 CLI 员工矩阵，一人指挥一支 AI 研发小队。",
+      "descEn": "Local multi-agent orchestration hub with cross-desktop MCP bridge, web kanban dashboard, mobile remote control, and multi-CLI worker matrix.",
+      "repoUrl": "https://github.com/adrianzeng/cyber-foreman",
+      "liveUrl": "https://github.com/adrianzeng/cyber-foreman",
+      "ctaZh": "查看开源仓库 →",
+      "ctaEn": "View on GitHub →"
+    },
+    {
+      "slug": "asr-workbench",
+      "badgeZh": "创作者工具 · 本地优先",
+      "badgeEn": "Creator Tool · Local-First",
+      "nameZh": "ASR Workbench（语音转写工作台）",
+      "nameEn": "ASR Workbench",
+      "descZh": "把音视频里说的话，一键变成能改的文案。本地优先、零命令行门槛，专为自媒体与内容创作者打造的语音转写工作台。",
+      "descEn": "Turn audio and video speech into editable copy in one click. Local-first, zero-CLI transcription workbench built for creators.",
+      "repoUrl": "https://github.com/adrianzeng/asr-workbench",
+      "liveUrl": "https://github.com/adrianzeng/asr-workbench",
+      "ctaZh": "查看开源仓库 →",
+      "ctaEn": "View on GitHub →"
+    },
+    {
+      "slug": "dsh-plugin-scratchpad",
+      "badgeZh": "效率插件",
+      "badgeEn": "Harness Plugin",
+      "nameZh": "DSH Scratchpad 灵感速记插件",
+      "nameEn": "DSH Scratchpad Plugin",
+      "descZh": "面向 DeepSeek Harness 的侧边栏速记本：支持中文提醒识别、本地 SQLite 存储与模型工具联动，零网络依赖。",
+      "descEn": "Sidebar scratchpad for DeepSeek Harness with Chinese reminder detection, local SQLite storage, and zero external dependencies.",
+      "repoUrl": "https://github.com/adrianzeng/dsh-plugin-scratchpad",
+      "liveUrl": "https://github.com/adrianzeng/dsh-plugin-scratchpad",
+      "ctaZh": "查看开源仓库 →",
+      "ctaEn": "View on GitHub →"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "clean-vps-for-cc-and-agy",
+      "date": "2026-11-26",
+      "titleZh": "为什么跑 CC (Claude Code) 与 AGY (Antigravity) 总是锁区或封号？双 ISP 原生节点与 TUN 全解析",
+      "titleEn": "Why CC & AGY Keep Getting Region-Locked: Dual-ISP Residential IPs & TUN Mode Explained",
+      "summaryZh": "拆解共享代理池脏 IP、鉴权子域名漏分流与终端进程绕过系统代理三大根因，用本地 AI 10 分钟自建零泄露专属通道。",
+      "summaryEn": "How shared proxy IPs, leaked DNS lookups, and CLI bypass break modern AI coding agents — and how to fix all three in 10 minutes."
+    }
+  ]
+}

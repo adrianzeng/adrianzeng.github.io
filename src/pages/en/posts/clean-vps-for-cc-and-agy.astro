@@ -1,0 +1,33 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import profile from "../../../data/profile.json";
+const post = profile.posts[0];
+---
+<SiteLayout
+  lang="en"
+  canonicalPath={`/en/posts/${post.slug}/`}
+  altPath={`/posts/${post.slug}/`}
+  title={`${post.titleEn} — ${profile.site.nameEn}`}
+  description={post.summaryEn}
+>
+  <article class="article">
+    <p class="post-meta">{post.date} · By Gaotou ({profile.social.xHandle})</p>
+    <h1>{post.titleEn}</h1>
+    <p>{post.summaryEn}</p>
+
+    <h2>1. Why Shared Proxies Break CLI & IDE Agents</h2>
+    <p>
+      System HTTP proxies do not capture terminal subprocesses like <code>claude</code>, <code>codex</code>, or <code>opencode</code>,
+      nor do they prevent browser WebRTC UDP packets from leaking your local ISP IP. Meanwhile, shared datacenter IPs trigger high fraud scores.
+    </p>
+
+    <h2>2. Automated Dual-ISP Setup in 10 Minutes</h2>
+    <p>
+      With <a href="https://github.com/adrianzeng/gaotou-ai-vps" target="_blank" rel="noopener">gaotou-ai-vps</a> and a clean Dual-ISP residential VPS
+      such as <a href="https://www.yin-net.com/aff.php?aff=1150" target="_blank" rel="noopener">YIN-NET</a>, your local AI assistant provisions SSH key hardening,
+      trusted IP certificates, and zero-leak routing rules automatically.
+    </p>
+
+    <p><a class="btn btn--primary" href="https://adrianzeng.github.io/gaotou-ai-vps/en/">Read the Full Setup Guide →</a></p>
+  </article>
+</SiteLayout>

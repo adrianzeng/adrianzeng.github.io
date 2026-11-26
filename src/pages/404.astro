@@ -1,0 +1,8 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import profile from "../data/profile.json";
+---
+<SiteLayout title={`404 — ${profile.site.nameZh}`} description="Page not found" canonicalPath="/404.html" altPath="/en/">
+  <h1>404 — 页面不存在</h1>
+  <p><a class="btn btn--primary" href="/">返回首页</a></p>
+</SiteLayout>

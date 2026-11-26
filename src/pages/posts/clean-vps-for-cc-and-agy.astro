@@ -1,0 +1,41 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import profile from "../../data/profile.json";
+const post = profile.posts[0];
+---
+<SiteLayout
+  lang="zh"
+  canonicalPath={`/posts/${post.slug}/`}
+  altPath={`/en/posts/${post.slug}/`}
+  title={`${post.titleZh} — ${profile.site.nameZh}`}
+  description={post.summaryZh}
+>
+  <article class="article">
+    <p class="post-meta">{post.date} · 作者：糕头 ({profile.social.xHandle})</p>
+    <h1>{post.titleZh}</h1>
+    <p>{post.summaryZh}</p>
+
+    <h2>1. 为什么浏览器能上网，CC 与 AGY 还是报错？</h2>
+    <p>
+      很多开发者日常使用的代理只打开了「系统 HTTP 代理」或用了万人共用的机房节点。这会同时触发三个问题：
+      一是终端子进程（如 <code>claude</code>、<code>codex</code>、<code>opencode</code>）默认不读系统代理；
+      二是浏览器 WebRTC 通过 UDP 直接暴露本地运营商真实 IP；
+      三是普通低价机房 IP 被风控库标记为高风险代理。
+    </p>
+
+    <h2>2. 双 ISP 住宅原生 IP + Agent 自动架设解法</h2>
+    <p>
+      为了彻底解决配置繁琐与泄露隐患，我将全套最佳实践封装成了开源项目
+      <a href="https://github.com/adrianzeng/gaotou-ai-vps" target="_blank" rel="noopener">gaotou-ai-vps（糕头 AI VPS）</a>：
+      配合双 ISP 住宅属性原生 IP 服务器（如 <a href="https://www.yin-net.com/aff.php?aff=1150" target="_blank" rel="noopener">YIN-NET</a>），
+      直接把仓库地址发给本地 AI 即可在 10 分钟内自动配好正规 Let's Encrypt IP 证书、双节点容灾与全量 AI 域名防泄露分流。
+    </p>
+
+    <h2>3. 下一步行动</h2>
+    <ul>
+      <li>完整四步图文教程：<a href="https://adrianzeng.github.io/gaotou-ai-vps/">查看糕头 AI VPS 部署指南</a></li>
+      <li>源码仓库与 Agent 技能：<a href="https://github.com/adrianzeng/gaotou-ai-vps">github.com/adrianzeng/gaotou-ai-vps</a></li>
+      <li>日常实测交流：关注 X <a href={profile.social.xUrl}>{profile.social.xHandle}</a> 或 Telegram <a href={profile.social.tgUrl}>{profile.social.tgHandle}</a></li>
+    </ul>
+  </article>
+</SiteLayout>

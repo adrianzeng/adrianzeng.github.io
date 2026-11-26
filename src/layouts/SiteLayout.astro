@@ -1,0 +1,66 @@
+---
+import profile from "../data/profile.json";
+const {
+  title,
+  description,
+  lang = "zh",
+  canonicalPath = "/",
+  altPath = "/en/",
+  jsonLd = null,
+} = Astro.props;
+
+const isEn = lang === "en";
+const siteOrigin = (Astro.site ? Astro.site.toString() : profile.site.domain).replace(/\/$/, "");
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const altUrl = `${siteOrigin}${altPath}`;
+---
+<!doctype html>
+<html lang={isEn ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={isEn ? "zh-CN" : "en"} href={altUrl} />
+    <link rel="alternate" hreflang={isEn ? "en" : "zh-CN"} href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={profile.social.xHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__in">
+        <a class="logo" href={isEn ? "/en/" : "/"}>{isEn ? profile.site.nameEn : profile.site.nameZh}</a>
+        <nav class="nav">
+          <a href={isEn ? "/en/#projects" : "/#projects"}>{isEn ? "Projects" : "独立作品"}</a>
+          <a href={isEn ? "/en/#posts" : "/#posts"}>{isEn ? "Articles" : "实战专栏"}</a>
+          <a href={profile.social.xUrl} target="_blank" rel="noopener">X {profile.social.xHandle}</a>
+          <a href={profile.social.tgUrl} target="_blank" rel="noopener">TG {profile.social.tgHandle}</a>
+          <a class="lang-btn" href={altPath}>{isEn ? "中文" : "English"}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+
+      <footer class="footer">
+        <span>© {new Date().getFullYear()} {isEn ? profile.site.nameEn : profile.site.nameZh}</span>
+        <span>
+          <a href={profile.social.xUrl} target="_blank" rel="noopener">X {profile.social.xHandle}</a> ·
+          <a href={profile.social.tgUrl} target="_blank" rel="noopener">Telegram {profile.social.tgHandle}</a> ·
+          <a href={profile.social.githubUrl} target="_blank" rel="noopener">GitHub @{profile.social.githubHandle}</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>

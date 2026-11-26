@@ -1,0 +1,80 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import profile from "../data/profile.json";
+
+const { lang = "zh" } = Astro.props;
+const isEn = lang === "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: isEn ? profile.site.nameEn : profile.site.nameZh,
+  url: profile.site.domain,
+  sameAs: [profile.social.xUrl, profile.social.tgUrl, profile.social.githubUrl],
+  description: isEn ? profile.site.bioEn : profile.site.bioZh,
+};
+---
+<SiteLayout
+  lang={lang}
+  canonicalPath={isEn ? "/en/" : "/"}
+  altPath={isEn ? "/" : "/en/"}
+  title={isEn ? `${profile.site.nameEn} — ${profile.site.taglineEn}` : `${profile.site.nameZh} — ${profile.site.taglineZh}`}
+  description={isEn ? profile.site.bioEn : profile.site.bioZh}
+  jsonLd={jsonLd}
+>
+  <div class="hero">
+    <span class="eyebrow">{isEn ? profile.site.taglineEn : profile.site.taglineZh}</span>
+    <h1>{isEn ? "Building Practical AI Agents & Clean Overseas AI Infrastructure" : "做真正好用的独立 AI 工具，分享一线 Agent 实战与出海基建"}</h1>
+    <p class="bio">{isEn ? profile.site.bioEn : profile.site.bioZh}</p>
+    <div class="btns">
+      <a class="btn btn--primary" href="#projects">{isEn ? "Explore My Projects" : "浏览独立作品"}</a>
+      <a class="btn" href={profile.social.xUrl} target="_blank" rel="noopener">X {profile.social.xHandle}</a>
+      <a class="btn" href={profile.social.tgUrl} target="_blank" rel="noopener">Telegram {profile.social.tgHandle}</a>
+      <a class="btn" href={profile.social.githubUrl} target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>{isEn ? "Open-Source & Indie Projects" : "独立作品与开源项目"}</h2>
+    <div class="grid">
+      {profile.projects.map((p) => (
+        <article class="card">
+          <div>
+            <span class="badge">{isEn ? p.badgeEn : p.badgeZh}</span>
+            <h3>{isEn ? p.nameEn : p.nameZh}</h3>
+            <p>{isEn ? p.descEn : p.descZh}</p>
+          </div>
+          <div class="card__links">
+            <a href={p.liveUrl} target="_blank" rel="noopener">{isEn ? p.ctaEn : p.ctaZh}</a>
+            {p.liveUrl !== p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noopener">GitHub</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="posts">
+    <h2>{isEn ? "Guides & Notes" : "实战指南与技术笔记"}</h2>
+    {profile.posts.map((post) => (
+      <article class="post-item">
+        <div class="post-meta">{post.date}</div>
+        <h3>
+          <a href={isEn ? `/en/posts/${post.slug}/` : `/posts/${post.slug}/`}>
+            {isEn ? post.titleEn : post.titleZh}
+          </a>
+        </h3>
+        <p>{isEn ? post.summaryEn : post.summaryZh}</p>
+      </article>
+    ))}
+  </section>
+
+  {profile.privateCommunity.enabled && (
+    <section id="connect">
+      <h2>{isEn ? profile.privateCommunity.titleEn : profile.privateCommunity.titleZh}</h2>
+      <div class="qr-box">
+        <img src={profile.privateCommunity.qrImagePath} alt="QR Code" loading="lazy" />
+        <p>{isEn ? profile.privateCommunity.descEn : profile.privateCommunity.descZh}</p>
+      </div>
+    </section>
+  )}
+</SiteLayout>
