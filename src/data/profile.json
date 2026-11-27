@@ -18,11 +18,11 @@
     "githubUrl": "https://github.com/adrianzeng"
   },
   "privateCommunity": {
-    "enabled": false,
-    "titleZh": "加入糕头 AI 实战私域 / 1v1 交流",
-    "titleEn": "Join Gaotou's AI Community",
-    "descZh": "扫码添加或进入交流群（启用方式：将二维码图片放入 public/qr.png 并将本项 enabled 改为 true）",
-    "descEn": "Scan QR code to connect directly.",
+    "enabled": true,
+    "titleZh": "添加糕头微信 · 交流 AI 实战",
+    "titleEn": "Connect on WeChat",
+    "descZh": "微信扫一扫添加糕头好友，交流 CC / AGY / 多 Agent 工具实战与独立开发经验（添加时备注来意更快通过）。",
+    "descEn": "Scan in WeChat to add Gaotou for indie AI & multi-agent workflow discussions.",
     "qrImagePath": "/qr.png"
   },
   "projects": [
@@ -35,7 +35,7 @@
       "descZh": "专为 CC (Claude Code)、AGY (Antigravity)、Codex、OpenCode 打造的纯净海外节点方案：把仓库丢给本地 AI，10 分钟全自动配好正规 IP 证书、双节点与防 DNS/WebRTC 泄露规则。",
       "descEn": "Agent-automated overseas VPS provisioning for CC, AGY, Codex & OpenCode — trusted Let's Encrypt IP certs, Dual-ISP residential IP support, and zero DNS/WebRTC leaks.",
       "repoUrl": "https://github.com/adrianzeng/gaotou-ai-vps",
-      "liveUrl": "https://adrianzeng.github.io/gaotou-ai-vps/",
+      "liveUrl": "https://vps.gaotou.cc.cd",
       "ctaZh": "打开图文指南 →",
       "ctaEn": "Open Setup Guide →"
     },
